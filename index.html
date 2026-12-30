@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سمّعي</title>
+<meta name="claude:search" content="Arabic Quran memorisation practice app for middle-school students, grades 6 to 9, following the second-semester curriculum. A student listens verse by verse with repeats, then recites from memory into the microphone while each hidden word appears when it is said correctly, all checked on the device; the same take is recorded. Each lesson has five self-checking tasks, a stage name and percentage, and a shareable achievement card. The recording is saved as a named file to hand in on Teams; a teacher page gives ready assignment text and feedback phrases to copy. Light pastel look: soft green and rain blue, with a winding path where rain falls on dry land and each passage grows from bare soil to a shoot, a sturdy plant and a tree with progress. Also: tasmee, hifz tracker.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#dff1f0"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400;src:url(fonts/baloo-arabic-400.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:500;src:url(fonts/baloo-arabic-500.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:700;src:url(fonts/baloo-arabic-700.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:400;src:url(fonts/baloo-latin-400.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:500;src:url(fonts/baloo-latin-500.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:700;src:url(fonts/baloo-latin-700.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Hafs;src:url(fonts/hafs.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#21463c;--dim:#4d6a61;--sel:#dcefe4;--selb:#5bb08c;--link:#23795a;--rose:#f3f8f3;--pink:#28805f;--saf:#f2c75c;--line:#dbe7df;--card:#fff;--redo:#b5532a;--leaf:#8fd19a}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:24px max(5vw,16px)}.in{max-width:1000px;margin:auto}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:700}h2{font-size:22px;margin-bottom:12px}h3{font-size:17px}
+p{margin:0 0 10px;max-width:65ch}small{font-size:14px;color:var(--dim)}
+button,select,input,.file{font:inherit;color:inherit;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);padding:6px 18px}
+button,.file{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.w:focus-visible,.file:focus-within{outline:3px solid var(--selb);outline-offset:2px}
+.main{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+[aria-pressed=true]{background:var(--sel);border-color:var(--selb);font-weight:700}
+select{max-width:100%}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{background:#dff1f0}.top .band{padding-block:12px}
+.top button{background:none;border-color:transparent}.top button[aria-pressed=true]{background:#fff}
+.brand{font-size:30px;line-height:1.3;font-weight:700;margin-inline-end:auto}
+.hero{background:linear-gradient(#dff1f0,#f4faf4 82%);padding-bottom:0}.hero .in{display:grid;gap:16px}
+.hero h1{font-size:clamp(34px,7vw,50px);line-height:1.25}
+.hero label{display:flex;align-items:center;gap:10px}.hero input{width:200px}
+.scene{display:block;width:100%;height:clamp(190px,30vw,300px);margin-top:8px}
+.mead{background:var(--gd);padding-top:0}
+.next{position:relative;margin:-46px auto 18px;max-width:620px;background:#fff;border-radius:28px;padding:18px 22px;display:grid;gap:4px;box-shadow:0 8px 0 #cfe5d8}
+.next h2{margin:0;font-size:28px}.next .main{margin-top:8px;font-size:19px;min-height:52px}
+.nh{position:relative;max-width:620px;margin:0 auto 12px;padding-top:10px;font-size:24px}
+.mead .next{margin:0 auto 14px}.nx{display:grid;grid-template-columns:1fr 128px;align-items:end;gap:8px}.nx .fl{width:100%;height:auto;margin-top:-20px}
+.sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.sg i{height:9px;border-radius:9px;background:var(--line)}.sg .d{background:#3f9a74}.sg .n{background:#b5dfc8}.pc b{font-size:26px;color:var(--link)}
+.wrp{max-width:620px;margin:0 auto}#tk{margin-top:26px}.tk{display:grid;gap:9px}.tk button{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:start;border-radius:24px;padding:11px 14px;line-height:1.4;background:#fff}
+.tk b,.tk small{display:block}.tk .d{background:#dcefe4;border-color:#b5dbc8}.tk small{color:#4d6a61}.ck{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:2px dashed #a3cbb9;font-weight:700}.d .ck{border:0;background:#fff}.ck svg{width:26px}
+.nt{display:grid;gap:2px;margin:18px 0 10px}.nt small{color:#4d6a61}textarea{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:22px;padding:12px 18px;resize:vertical;background:#fff}.wide{width:100%;min-height:52px;font-size:19px}
+#turn b{flex:0 0 auto}#turn .lvl{flex:1 1 40%}#turn button{flex:1 1 40%}.ft{border-top:1.5px solid var(--line)}.ft a{color:var(--link)}dialog{border:0;border-radius:28px;padding:18px;max-width:min(94vw,460px);max-height:92dvh;color:var(--ink);background:#fff}dialog::backdrop{background:#21463c88}dialog img{display:block;width:100%;border-radius:18px;margin-bottom:12px}
+.pop{position:fixed;width:0;height:0;pointer-events:none;z-index:9}.pop>svg{position:absolute;left:-12px;top:-12px;will-change:transform,opacity}dialog .pop{position:absolute}
+.ctr{justify-items:center;text-align:center;display:grid;gap:4px}.ctr .sg{width:min(300px,100%)}.ctr .main{width:100%}.next.ctr h2,.hg{font-size:36px;line-height:1.35;margin:0}.ctr .pc{color:var(--link);font-weight:700}.ctr .pc b{font-size:inherit}.ctr p{margin:0 auto 12px}
+.pl{background:none;border-color:transparent;color:var(--dim)}dialog .ctr{padding:14px 6px 2px;gap:8px}
+.bigp{display:block;width:min(290px,78vw);height:auto;margin:-4px auto 0}.bigp.done{width:230px}
+.path{max-width:620px;margin:auto;display:grid}
+.path button{position:relative;background:none;border:0;border-radius:28px;padding:10px 0;min-height:142px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;text-align:start;line-height:1.5}
+.path button:nth-child(even){grid-template-columns:1fr 120px;text-align:end}.path button:nth-child(even) .fl{order:2}
+.path .tr{position:absolute;top:50%;left:60px;width:calc(100% - 120px);height:100%;overflow:visible}.path button:nth-child(even) .tr{transform:scaleX(-1)}
+.dr path{stroke:#6fb3c4;stroke-width:2.6;stroke-linecap:round}.dr{animation:rn 1.5s linear infinite}@keyframes rn{to{transform:translateY(var(--h))}}
+.ins{max-width:620px;margin:26px auto 14px;text-align:center;font:clamp(23px,6vw,30px)/2 Hafs,"Amiri Quran",serif}.ins small{display:block;font:15px/1.5 "Baloo Bhaijaan 2",Tahoma;color:#4d6a61}
+.fld{position:relative;height:118px;margin:12px 0;border-radius:24px;overflow:hidden;background:linear-gradient(#e2f2f2,#f5faf5 78%,#e6dac8 78%);transition:background .6s}
+.fld:has(.full){background:linear-gradient(#e2f2f2,#f5faf5 78%,#cdeec9 78%)}
+.fld .sky{position:absolute;inset:0;width:100%;height:100%}.fld .dr{opacity:0;animation-play-state:paused;transition:opacity .4s}.fld.wet .dr{opacity:1;animation-play-state:running}
+.gr{position:absolute;inset:26px 10px 6px;display:flex;justify-content:space-around;max-width:640px;margin:auto}.sk{height:100%;flex:1 1 0;overflow:visible}
+.up{transform:scale(var(--k));transition:transform .7s ease-out}.ear{opacity:0;transition:opacity .6s}.full .ear{opacity:1}
+.bar .fld{flex:1 0 100%;margin:0;height:92px}
+.path .fl{position:relative;width:120px;height:132px}.path .tx{position:relative;display:grid;gap:1px;justify-items:start;background:var(--gd);border-radius:20px;padding:4px 6px;width:fit-content;max-width:100%}
+.path button:nth-child(even) .tx{justify-self:end;justify-items:end}
+.path b{font-size:20px;line-height:1.4}.path small{color:#4d6a61;font-size:15px}
+.rose{background:var(--rose)}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.list button{text-align:start;padding:14px 20px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.steps button{padding:6px;font-weight:500}
+.mus{font-family:Hafs,"Amiri Quran",serif;font-size:clamp(27px,5.2vw,38px);line-height:2.15;text-align:justify;text-align-last:center;background:var(--card);border:2px solid #cdeac6;outline:2px solid #dcefe4;outline-offset:4px;border-radius:22px;padding:14px clamp(12px,4vw,40px);margin:16px 5px}
+.bas{display:block;text-align:center}.ay{cursor:pointer;border-radius:8px}.ay.on{background:color-mix(in srgb,var(--saf) 32%,transparent)}
+.num{color:var(--link);white-space:nowrap}
+.w.hid{color:transparent;background:linear-gradient(var(--line),var(--line)) center 78%/88% 3px no-repeat;cursor:pointer;border-radius:4px}
+.w.pk{color:var(--redo)}.w.rule{text-decoration:underline 3px var(--saf);text-underline-offset:.42em}
+.w.weak{background:#fbe7b2;border-radius:8px}
+.ctl{display:grid;gap:12px}.ctl .row>span{min-width:92px;color:var(--dim);font-size:15px}
+@keyframes pl{50%{box-shadow:0 0 0 8px #d3ebdf}}
+.mic{display:grid;justify-items:center;gap:10px;text-align:center;padding:18px 0}.mic p{margin:0}
+.big{width:136px;height:136px;margin:14px;border-radius:50%;background:var(--pink);border:0;box-shadow:0 0 0 14px #d3ebdf;color:#fff;display:grid;place-items:center;padding:0}.big svg{width:58px;height:58px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
+.dot{width:16px;height:16px;border-radius:50%;background:#e0a52e;animation:pl 1.4s infinite}.lvl{flex:1 1 60px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}@keyframes fil{to{width:100%}}.lvl i{display:block;height:100%;width:0;background:#e0a52e}
+.w.hid.miss{background:linear-gradient(var(--redo),var(--redo)) center 78%/88% 4px no-repeat}.w.hlp{color:#8a5a00}
+progress{width:min(320px,90%);height:12px;accent-color:#3f9a74}
+@media(prefers-reduced-motion:reduce){.dot,.dr{animation:none}.up{transition:none}}
+.rec{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}.live{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.as{border:1.5px solid var(--line);border-radius:24px;padding:18px;background:var(--card)}.ol{margin:0;padding-inline-start:24px;display:grid;gap:12px}
+audio{width:100%;max-width:440px;height:44px}
+.note{background:var(--rose);border-radius:20px;padding:10px 16px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.st>.row,.st>audio{grid-column:1/-1}.tag{font-size:14px;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--rose);color:var(--ink);white-space:nowrap}
+.tag.sent{background:#c3e5d3}.tag.ok{background:#f6d987}.tag.redo{background:#fbe7b2}.tag.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--selb)}.tag.no{background:none;border:1.5px solid var(--line);color:var(--dim)}
+#msg{pointer-events:none;z-index:8;position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px}#msg:empty{display:none}
+
+</style></head><body>
+<header class="top"><div class="band"><div class="in row"><span class="brand">سمّعي</span>
+<button id="nav-s">التسميع</button><button id="nav-t">الواجبات</button></div></div></header>
+<main id="app"></main><footer class="band ft"><div class="in"><small>تبقى التسجيلات في الجهاز نفسه، ولا تصل إلى أحد إلا عند إرسالها. متابعة التلاوة: <a href="tilawa/NOTICE.md">Tilawa</a>، ونصها المرجعي من <a href="https://tanzil.net">Tanzil</a>.</small></div></footer><dialog id="cd" aria-label="بطاقة الإنجاز"></dialog><div id="msg" role="status"></div>
+<script src="data.js"></script>
+<script src="tilawa/tilawa.js" defer></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const N=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// قيمة كل مقطع بترتيب المقاطع في data.js، وتتعدل من هنا
+const VAL={"6-h": ["الثقة بنصر الله", "المداومة على الطاعة", "حسن الاستماع إلى القرآن", "الاستعاذة بالله وحده", "الاستقامة على الهدى", "تعظيم بيوت الله", "طاعة الله ورسوله", "مراقبة الله في كل حين"], "7-h": ["حفظ الأمانة والوفاء بالعهد", "السعي إلى الجنة بالعمل الصالح", "الاستعداد ليوم اللقاء", "الاعتبار بمن سبقنا", "وعي القلب وحسن الإصغاء", "محاسبة النفس", "التفاؤل بثواب الله", "الإحسان إلى المسكين", "الصدق والأمانة في القول"], "8-h": ["إحسان العمل", "الإصغاء إلى النصيحة", "خشية الله في السر والعلن", "التفكر في خلق الله", "الافتقار إلى الله", "شكر النعم", "التوكل على الله"], "9-h": ["الوقوف عند حدود الله", "التقوى والتوكل على الله", "تقوى الله في كل أمر", "التعامل بالمعروف", "التفاؤل، فبعد العسر يسر", "الاعتبار بمن سبقنا", "الإيمان والعمل الصالح"], "6-e": ["النصح للناس", "الاستغفار باب الرزق", "تعظيم الله وشكر نعمه", "الدعاء للوالدين"], "7-e": ["حسن الخلق", "صون اللسان عن الأذى", "البذل وحق المسكين", "التوبة والرجوع إلى الله"], "8-e": ["حفظ السر", "المبادرة إلى التوبة", "المسؤولية عن النفس والأهل", "الثبات على الإيمان"], "9-e": ["موافقة القول للعمل", "توقير الأنبياء", "الثقة بوعد الله", "البذل في سبيل الله"], "6-t": ["الاستعداد للآخرة", "شكر الله على الهداية"], "7-t": ["إحسان العمل", "شكر النعم"], "8-t": ["التقوى والتوكل على الله", "التفاؤل، فبعد العسر يسر"], "9-t": ["الصدق ونبذ النفاق", "تعظيم صلاة الجمعة"]},val=p=>VAL[p.g+'-'+p.k][+p.id.split('-')[2]];
+const GN={6:'السادس',7:'السابع',8:'الثامن',9:'التاسع'},BIT={6:1,7:2,8:4,9:8};
+const KEY='sammii1';let S={g:6,name:'',rep:1,gap:true,mode:'ay',rate:1,p:{},t:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+S.rep=Math.min(3,Math.max(1,+S.rep||1));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SHU=[65,67,69,70,72,73],qari=s=>SHU.includes(s)?'الشيخ عبدالرحمن الشويّع':'الشيخ سعد الغامدي';
+let mt;const say=t=>{$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',4200)};
+// التسجيلات تبقى في هذا الجهاز فقط
+const mem={};const idb=new Promise(r=>{try{const q=indexedDB.open('sammii',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const putRec=async(k,b)=>{mem[k]=b;const d=await idb;if(d)try{const s=d.transaction('rec','readwrite').objectStore('rec');b?s.put(b,k):s.delete(k)}catch(e){}};
+const getRec=async k=>{if(mem[k])return mem[k];const d=await idb;return d?new Promise(r=>{const q=d.transaction('rec').objectStore('rec').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
+
+const passes=g=>{const G=GRADES[g];return[
+ ...G.hifz.map((h,i)=>({id:g+'-h-'+i,g,k:'h',w:h[0],from:h[1],to:h[2],s:h[3],a:h[4],b:h[5],t:h[6]})),
+ ...G.tilawa.map((h,i)=>({id:g+'-t-'+i,g,k:'t',s:h[0],a:h[1],b:h[2]})),
+ ...G.extra.map((h,i)=>({id:g+'-e-'+i,g,k:'e',s:h[0],a:h[1],b:h[2]}))]};
+const label=p=>`${SURAH[p.s].name} ${p.a===p.b?N(p.a):N(p.a)+'–'+N(p.b)}`;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nowPass=g=>{const h=passes(g).filter(p=>p.k==='h');return h.find(p=>p.to>=today())||h[h.length-1]};
+const dm=s=>N(+s.slice(8))+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+s.slice(5,7)-1];
+const P=id=>S.p[id]??(S.p[id]={});
+const stat=x=>!x?'no':x.mark||(x.sent?'sent':(x.heard||x.test||x.rec)?'on':'no');
+const ST={no:'',on:'أواصل بهمّة',sent:'أدّيتُ واجبي',ok:'أتقنتُ بتوفيق الله',redo:'أراجع لأرتقي'};
+// زرع لكل مقطع: أرض يابسة، ثم شطأ، ثم يغلظ، ثم يستوي على سوقه، ثم شجرة
+const full=x=>!!(x?.test?.n&&!x.test.words.length);
+// مهام كل درس تتأشر وحدها، وعدد المنجز منها هو مرحلة الزرع
+const done=x=>{x=x||{};const k=x.mark==='ok';return[!!x.heard||k,!!(x.rec||x.test)||k,full(x)||k,!!x.sent||k,k]};
+const gr=x=>done(x).filter(Boolean).length;
+const TK=[['أستمع وأردد','مرة واحدة تكفي، والزيادة اختيارية'],['أسمّع من حفظي','تظهر الكلمة حين أنطقها صحيحة'],['أتقن كل الكلمات','تسميع تام من دون مساعدة'],['أسلّم الواجب في تيمز','أرفق التسجيل في الواجب'],['تقييم الواجب','حين يُكتب على الواجب: متقن']];
+const SG=['أرض تنتظر الغيث','نزل الغيث','خرج الشطء','اشتد الزرع','استوى الزرع','فأنبتت الأرض'];
+const SM=['','ما شاء الله، نزل الغيث على الأرض','ما شاء الله، خرج الشطء','ما شاء الله، اشتد الزرع','ما شاء الله، استوى الزرع','ما شاء الله، فأنبتت الأرض'];
+const segs=n=>`<div class="sg">${SG.slice(1).map((_,i)=>`<i class="${i<n?'d':i===n?'n':''}"></i>`).join('')}</div>`;
+const PR='اكتملت مهام الدرس كلها، ما شاء الله تبارك الله';
+const stageCard=(p,x,i,extra='')=>{const n=gr(x);return`<div class="next ctr">${show5(n)}${segs(n)}<span class="pc">${N(n*20)}٪</span><h2>${SG[n]}${n===5?'!':''}</h2><span>${n<5?'أُنجز '+N(n)+' من '+N(5)+' مهام':PR}</span>${extra}</div>`};
+// لحظة الإنجاز
+const fin=(p,x)=>{const D=$('#cd');if(!D||D.open)return;D.innerHTML=`<div class="ctr">${show5(5)}<h2 class="hg">${SG[5]}!</h2><p>${PR}</p><button class="main wide" id="fc">بطاقة إنجازي</button><button class="pl" id="fx">إغلاق</button></div>`;$('#fx').onclick=()=>D.close();$('#fc').onclick=()=>{D.close();card(p,x)};D.showModal()};
+const tasks=(p,x)=>`<div class="tk">${done(x).map((d,i)=>`<button data-t="${i}" aria-pressed="${d}" class="${d?'d':''}"><span class="ck" aria-hidden="true">${d?'<svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7" fill="none" stroke="#21463c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':N(i+1)}</span><span><b>${TK[i][0]}</b><small>${i===4&&x.mark==='redo'?'المطلوب إعادة التسميع بعد المراجعة':TK[i][1]}</small></span></button>`).join('')}</div>`;
+const note=x=>`<label class="nt" for="note"><b>خاطرة من الآيات</b><small>اختياري، وتظهر في بطاقة الإنجاز</small><textarea id="note" rows="2" maxlength="140" placeholder="ما الذي أثّر في نفسي من الآيات؟">${esc(x.note||'')}</textarea></label><button class="main wide" id="card">بطاقة إنجازي</button>`;
+// المهام ١ و٤ و٥ تتأشر باليد أيضًا: من صفحة الدرس بالضغط على المهمة، ومن الرئيسية بالضغط على المربع
+const bindTk=p=>{$$('[data-t]').forEach(b=>b.onclick=e=>{const i=+b.dataset.t,x=P(p.id),here=!!$('#tk'),to=s=>go('p-'+p.id+'-'+s);
+  if(!here&&!e.target.closest('.ck'))return to(i?2:1);
+  if(i===1||i===2)return to(2);
+  if(i===0){if(x.heard){delete x.heard;delete x.hv}else x.heard=today()}
+  else if(i===3){if(!x.rec&&!x.test&&!x.sent){say('التسميع أولًا، ثم تسليم الواجب');return to(2)}if(x.sent)delete x.sent;else{x.sent=today();delete x.mark}}
+  else{if(!x.sent&&!x.mark)return say('يأتي التقييم بعد تسليم الواجب');if(x.mark==='ok')delete x.mark;else x.mark='ok'}
+  save();const y=scrollY;stop();if(here&&i===0)drawTk(p,x);else if(here)pass(p.id,+location.hash.slice(-1));else home();scrollTo(0,y);adv(p,x,i)});
+ if($('#note'))$('#note').oninput=e=>{P(p.id).note=e.target.value;save()};if($('#card'))$('#card').onclick=()=>card(p,P(p.id))};
+const BT={drop:'<path d="M12 2C17 9 20 12.500 20 16A8 8 0 0 1 4 16C4 12.500 7 9 12 2Z" fill="url(#gW)"/><path d="M8 16a4 4 0 0 0 3 4" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/>',
+ leaf:'<path d="M3 21C2 9 10 2 22 3C23 14 15 22 3 21Z" fill="url(#gL)"/><path d="M4 20C9 14 13 10 19 6" fill="none" stroke="#e4f7cf" stroke-width="1.600" stroke-linecap="round"/>'};
+const BK=[['drop'],['drop'],['drop','leaf'],['drop','leaf'],['drop','leaf'],['drop','drop','leaf']];
+// عناصر قليلة بحركة transform وopacity فقط، حتى تبقى خفيفة على الأجهزة القديمة
+function pop(x,y,kinds,n=6,host=document.body,delay=0){if(!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const w=document.createElement('div');w.className='pop';w.style.cssText=`left:${x}px;top:${y}px`;w.innerHTML=DF.replace('<defs>','<svg width="0" height="0" style="position:absolute"><defs>').replace('</defs>','</defs></svg>')+Array.from({length:n},(_,i)=>`<svg viewBox="0 0 24 24" width="24" height="24">${BT[kinds[i%kinds.length]]}</svg>`).join('');host.append(w);
+ [...w.children].slice(1).forEach((e,i)=>{const t=-Math.PI/2+(i/(n-1)-.5)*2.700+(Math.random()-.5)*.3,d=58+Math.random()*52,X=Math.cos(t)*d,Y=Math.sin(t)*d,q=(Math.random()-.5)*160,k=.8+Math.random()*.5;
+  e.animate([{transform:'translate(0,0) scale(.3)',opacity:0},{transform:`translate(${X*.75}px,${Y*.85}px) rotate(${q*.6}deg) scale(${k})`,opacity:1,offset:.35},{transform:`translate(${X}px,${Y+4}px) rotate(${q}deg) scale(${k})`,opacity:.95,offset:.65},{transform:`translate(${X*1.080}px,${Y+46}px) rotate(${q*1.200}deg) scale(${k*.8})`,opacity:0}],{duration:1500,delay,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'})});
+ setTimeout(()=>w.remove(),1600+delay)}
+const seen=e=>{if(!e)return null;const b=e.getBoundingClientRect();return b.width&&b.top>-10&&b.bottom<innerHeight+10?[b.left+b.width/2,b.top+b.height/2]:null};
+const adv=(p,x,i)=>{const n=gr(x);if(n>(x.st||0)&&p.k!=='t'&&!live){const c=i!=null&&seen($(`[data-t="${i}"] .ck`))||seen($('.fld'));if(c)pop(...c,BK[n]);if(n===5)setTimeout(()=>fin(p,x),c?700:0);else say(SM[n])}x.st=n;save()};
+// بطاقة الإنجاز صورة تنرسم في الجهاز
+async function card(p,x){const W=1080,n=gr(x),dn=done(x),i=+p.id.split('-')[2];
+ try{await Promise.all([document.fonts.load('700 60px "Baloo Bhaijaan 2"','سمعي'),document.fonts.load('500 40px "Baloo Bhaijaan 2"','سمعي'),document.fonts.load('50px Hafs','كزرع')])}catch(e){}
+ const c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=2000;const F=(s,w=500)=>{g.font=`${w} ${s}px "Baloo Bhaijaan 2",Tahoma`};
+ F(38);const nl=[];let l='';for(const w of (x.note||'').trim().split(/\s+/).filter(Boolean)){if(l&&g.measureText(l+' '+w).width>820){nl.push(l);l=w}else l=l?l+' '+w:w}if(l)nl.push(l);
+ const H=1660+(nl.length?90+nl.length*56:0);c.height=H;g.direction='rtl';
+ const box=(X,Y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(X,Y,w,h,r);g.fill()},tx=(t,X,Y,a='center',f='#21463c')=>{g.textAlign=a;g.fillStyle=f;g.fillText(t,X,Y,900)};
+ const G=g.createLinearGradient(0,0,0,H);G.addColorStop(0,'#dcefe4');G.addColorStop(.5,'#f3f8f3');G.addColorStop(1,'#d8f0d3');g.fillStyle=G;g.fillRect(0,0,W,H);
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(show5(n).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="480" height="522" ').replace(/<g class="dr"[\s\S]*?<\/g>/,''));await im.decode();g.drawImage(im,300,30,480,522);
+ box(70,570,940,430,54,'#ffffffd9');F(42);tx([S.name,'الصف '+GN[p.g]].filter(Boolean).join(' · '),540,645);F(80,700);tx(SG[n],540,745);F(48,500);tx('سورة '+label(p),540,820);
+ for(let q=0;q<5;q++)box(780-q*156,860,144,20,10,q<n?'#3f9a74':'#dbe7df');
+ F(44,700);tx(N(n*20)+'٪ مكتمل'+(x.test?.n?' · '+N(x.test.ok)+' من '+N(x.test.n)+' كلمة':''),540,955);
+ box(70,1030,940,480,54,'#ffffffd9');dn.forEach((d,q)=>{const y=1058+q*86;box(100,y,880,74,37,d?'#d9f1d5':'#f2f7f3');g.beginPath();g.arc(935,y+37,23,0,7);g.fillStyle=d?'#5fae70':'#fff';g.fill();if(d){g.strokeStyle='#fff';g.lineWidth=6;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(924,y+38);g.lineTo(932,y+46);g.lineTo(946,y+29);g.stroke()}F(38,d?700:500);tx(TK[q][0],890,y+50,'right')});
+ let y=1540;if(nl.length){box(70,y,940,60+nl.length*56,44,'#ffffffd9');F(38);nl.forEach((t,q)=>tx(t,540,y+62+q*56));y+=90+nl.length*56}
+ g.font='46px Hafs';tx('\u2067'+AYF+'\u2069',540,y+58);
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(b),D=$('#cd');
+ D.innerHTML=`<h2>بطاقة إنجازي</h2><img alt="بطاقة إنجاز ${esc(label(p))}: ${SG[n]}، ${N(n*20)}٪" src="${u}"><div class="row"><button class="main" id="cs">${canShare(b)?'إرسال البطاقة إلى تيمز':'حفظ البطاقة'}</button><button id="cx">إغلاق</button></div>`;
+ $('#cx').onclick=()=>D.close();$('#cs').onclick=()=>saveFile(b,['إنجاز',S.name,label(p).replace('–','-')].filter(Boolean).join(' - ')+'.png');D.showModal()}
+const AYF='كَزَرۡعٍ أَخۡرَجَ شَطۡـَٔهُۥ فَـَٔازَرَهُۥ فَٱسۡتَغۡلَظَ فَٱسۡتَوَىٰ عَلَىٰ سُوقِهِۦ';
+const COL=[['#8ccb9d','#6cb584','#b4dfbd'],['#7fc4a8','#5fae8e','#abdcc7'],['#a5cf8b','#86b86c','#c8e4b4'],['#83c493','#62a878','#aedab8']];
+const lf=(y,k=1,c='#8fd19a')=>`<path transform="translate(0 ${y}) scale(${k} ${Math.abs(k)})" d="M0 0C17 0 28-10 30-25C13-24 2-15 0 0Z" fill="${c}"/>`;
+const stk=(d,w)=>`<path d="${d}" fill="none" stroke="#6fbd7e" stroke-width="${w}" stroke-linecap="round"/>`;
+// النبتة: نقطة الأصل عند سطح التربة، وتكبر مع المراحل من ٠ إلى ٥
+const DF=`<defs><linearGradient id="gL" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#b9e69a"/><stop offset=".55" stop-color="#78c274"/><stop offset="1" stop-color="#4b9f62"/></linearGradient><linearGradient id="gT" x1="0" x2="1"><stop stop-color="#a6dc8d"/><stop offset="1" stop-color="#559f60"/></linearGradient><radialGradient id="gS" cx=".38" cy=".22" r=".85"><stop stop-color="#b98a64"/><stop offset=".6" stop-color="#94694a"/><stop offset="1" stop-color="#734d35"/></radialGradient><radialGradient id="gD" cx=".38" cy=".22" r=".85"><stop stop-color="#efe3d0"/><stop offset="1" stop-color="#cdb698"/></radialGradient><radialGradient id="gW" cx=".35" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".5" stop-color="#c9ecf2"/><stop offset="1" stop-color="#7fc3d2"/></radialGradient></defs>`;
+const mound=w=>{const f=w?'gS':'gD';return'<ellipse cy="54" rx="118" ry="13" fill="#21463c" opacity=".12"/>'+[[-76,34,26],[76,34,27],[-48,22,31],[48,23,32],[0,18,40],[-24,38,28],[26,40,28],[-60,42,20],[60,43,20]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="url(#${f})"/>`).join('')+[[-56,20,7],[36,10,6],[70,38,8],[-14,46,7],[-86,40,6]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="url(#${f})" stroke="${w?'#6b472f':'#bba383'}" stroke-opacity=".35" stroke-width="1.5"/>`).join('')+(w?'':'<path d="M-52 8l16 12-6 14M10-12l-8 18 14 12-4 16M56 8l-10 14 12 10" fill="none" stroke="#a88f6d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')};
+// ورقة: الموضع، الميل، الحجم، والاتجاه
+const leaf=(x,y,t,k,f=1,w=0)=>`<g transform="translate(${x} ${y}) scale(${f*k} ${k}) rotate(${t})"><path d="M0 0C8-36 48-62 100-52C116-18 84 24 36 18C18 16 6 10 0 0Z" fill="url(#gL)"/><path d="M0 0C32-12 66-26 100-52C116-18 84 24 36 18C18 16 6 10 0 0Z" fill="#2f8757" opacity=".2"/><path d="M4-2C34-14 64-26 92-46" fill="none" stroke="#e4f7cf" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M16-24C32-42 54-50 78-50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".38"/>${w?'<circle cx="62" cy="-14" r="9" fill="url(#gW)"/><circle cx="58.500" cy="-18" r="2.600" fill="#fff"/>':''}</g>`;
+const trunk=(d,w)=>`<path d="${d}" fill="none" stroke="#4b9f62" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a6dc8d" stroke-width="${w*.42}" stroke-linecap="round" transform="translate(${-w*.14} 0)"/>`;
+const big=s=>[
+ mound(0),mound(1)+'<path d="M-9-20C-8-34 8-36 10-22Z" fill="url(#gL)"/>',
+ trunk('M0 2C-3-20 2-38 0-56',12)+leaf(1,-52,0,.62)+leaf(-1,-52,0,.62,-1)+mound(1),
+ trunk('M0 2C-5-36 4-76 0-112',14)+leaf(2,-34,18,.72)+leaf(-2,-58,8,.84,-1)+leaf(1,-108,-10,.62)+leaf(-1,-108,-10,.62,-1)+mound(1),
+ trunk('M0 2C-6-46 5-96 0-146',15)+leaf(2,-26,24,.76)+leaf(-2,-50,12,.96,-1)+leaf(2,-88,4,.88)+leaf(1,-142,-14,.6)+leaf(-1,-142,-14,.6,-1)+mound(1),
+ trunk('M0 2C-7-54 6-118 0-178',17)+leaf(2,-24,26,.92)+leaf(-2,-46,14,1.14,-1,1)+leaf(2,-88,2,1.1,1,1)+leaf(-2,-122,-4,.86,-1)+leaf(1,-172,-24,.74)+leaf(-1,-172,-24,.74,-1)+mound(1)][s];
+const zar=s=>`<g transform="translate(0 2) scale(.36)">${big(s)}</g>`,soil=()=>'';
+const drops=(x0,x1,h,n)=>`<g class="dr" style="--h:${h}px">${Array.from({length:n*2},(_,q)=>{const x=x0+(x1-x0)*((q%n)+.5)/n,y=((q*37)%100)/100*h-(q<n?h:0);return`<path d="M${x.toFixed(1)} ${y.toFixed(1)}v9"/>`}).join('')}</g>`;
+const CL='<path d="M-30 12a13 13 0 0 1 1-26a18 18 0 0 1 33-6a15 15 0 0 1 24 10a11 11 0 0 1 1 22Z"/>';
+let uid=0;
+const plant=(i,s,wet)=>{const u='c'+uid++;return`<svg class="fl" viewBox="-55 -108 110 134" aria-hidden="true">${DF}${soil(s)}${zar(s,i)}${wet?`<clipPath id="${u}"><path d="M-30-62H30V6H-30Z"/></clipPath><g clip-path="url(#${u})">${drops(-26,26,68,5)}</g><g transform="translate(0 -76)" fill="#b7d2d8">${CL}</g>`:''}</svg>`};
+// أرض الصف كلها: كل مقطع نبتة، والأرض تخضر مع التقدم
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const show5=s=>`<svg class="bigp" viewBox="-170 -290 340 370" aria-hidden="true">${DF}<circle cy="-90" r="150" fill="#e4f4ec"/>${big(s)}<clipPath id="cb${++uid}"><path d="M-170-${s<2?170:290}H170V20H-170Z"/></clipPath><g clip-path="url(#cb${uid})"><g transform="translate(0 ${s<2?-170:-290})">${s===5?'':drops(-150,150,s<2?190:310,s<2?10:6)}</g></g>${s<2?`<g transform="translate(0 -188) scale(2.5)" fill="#b7d2d8">${CL}</g>`:''}</svg>`;
+const land=(l,t)=>`<svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${DF}
+<path d="M0 180C120 118 250 132 370 176S650 206 800 132V300H0Z" fill="#cfe6dc"/><path d="M0 204C160 178 300 182 430 194S690 196 800 184V300H0Z" fill="${(t?mix('#dcf1d8','#c2ebbd',t):'#ece2d3')}"/>
+<clipPath id="rn"><path d="M0 84H800V226H0Z"/></clipPath><g clip-path="url(#rn)">${drops(110,690,166,26)}</g>
+<g fill="#fff"><g transform="translate(250 84) scale(2.3)">${CL}</g><g transform="translate(560 88) scale(2)">${CL}</g></g><g fill="#b7d2d8"><g transform="translate(405 78) scale(2.7)">${CL}</g><g transform="translate(152 62) scale(1.5)">${CL}</g><g transform="translate(668 64) scale(1.6)">${CL}</g></g>
+${l.map((s,i)=>`<g transform="translate(${(660-520*(i+.5)/l.length).toFixed(0)} ${i%2?224:208}) scale(${i%2?.92:.8})">${soil(s)}${zar(s,i)}</g>`).join('')}
+<path d="M0 252C200 236 330 246 470 243S700 236 800 246V301H0Z" fill="${(t?mix('#eef8ea','#dcf3d5',t):'#f7f3ea')}"/></svg>`;
+// حقل المقطع: تسع نبتات تطول مع الكلمات
+const FU=9,unit=(i,n)=>Math.min(FU-1,Math.floor(i*FU/n));
+const field=(p,x)=>{const n=words(p).length,t=x.test?.n?new Set(x.test.words):null,k=Array(FU).fill(x.heard?.42:0);
+ if(t){const a=Array(FU).fill(0),b=Array(FU).fill(0);words(p).forEach((w,i)=>{const u=unit(i,n);b[u]++;if(!t.has(w))a[u]++});a.forEach((q,u)=>k[u]=Math.max(k[u],q/b[u]))}
+ return`<div class="fld" aria-hidden="true"><svg class="sky" viewBox="0 0 360 110" preserveAspectRatio="xMidYMin slice">${drops(10,350,110,18)}<g fill="#b7d2d8"><g transform="translate(70 25)">${CL}</g><g transform="translate(190 28) scale(1.2)">${CL}</g><g transform="translate(305 25)">${CL}</g></g></svg><div class="gr">${k.map((q,i)=>`<svg class="sk${q>=1?' full':''}" style="--k:${q}" viewBox="-26 -96 52 104"><g class="up">${stk('M0 6C-2-20 2-44 0-64',6)}${lf(-10,.75)}${lf(-24,-.75,'#7cc78a')}${lf(-40,.6)}<g class="ear"><g transform="translate(0 -60)">${lf(0,.62)}${lf(0,-.62,'#7cc78a')}<path d="M0 2C-9-8-6-20 0-28C6-20 9-8 0 2Z" fill="#a5dba0"/></g></g></g></svg>`).join('')}</div></div>`};
+const setK=(u,q)=>{const e=$$('.sk')[u];if(e){e.style.setProperty('--k',q);e.classList.toggle('full',q>=1)}};
+const wet=v=>$('.fld')?.classList.toggle('wet',v);
+
+// ---------- المشغّل
+const au=new Audio();let run=0,wait;
+// ملف واحد لكل سورة، وCUTS تحدد مكان كل آية فيه
+const packs={},urls={};
+const pack=s=>packs[s]??(packs[s]=fetch('quran/'+String(s).padStart(3,'0')+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete packs[s];throw e}));
+const src=async(s,v)=>urls[s+':'+v]??(urls[s+':'+v]=URL.createObjectURL(new Blob([(await pack(s)).slice(...CUTS[s][v])],{type:'audio/mpeg'})));
+const SIL='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';let unl=false;
+const stop=()=>{run++;$('#turn')?.remove();wet(false);clearTimeout(wait);au.onended=null;au.pause();$$('.ay.on').forEach(e=>e.classList.remove('on'));const b=$('#play');if(b)b.textContent='الاستماع إلى المقطع'};
+function play(p,list,done,nogap,onv){stop();if(live)return;if(!unl){unl=true;au.src=SIL;au.play().catch(()=>{})}const me=run;let i=0;
+ const go=async()=>{clearTimeout(wait);$('#turn')?.remove();if(me!==run)return;$$('.ay.on').forEach(e=>e.classList.remove('on'));
+  if(i>=list.length){stop();done&&done();return}
+  const v=list[i++];if(String(v)[0]==='i')say('الاستعاذة والبسملة، وبعدها المقطع');const el=$(`.ay[data-v="${String(v)[0]==='i'?0:v}"]`);if(el){el.classList.add('on');el.scrollIntoView({block:'nearest'})}
+  let u;try{u=await src(p.s,v)}catch(e){if(me===run){stop();say('تعذر تحميل الصوت، يُرجى التأكد من الاتصال والمحاولة مرة ثانية')}return}
+  if(me!==run)return;au.src=u;au.playbackRate=S.rate;au.onended=()=>{if(String(v)[0]!=='i'&&v){const l=words(p);l.forEach((w,j)=>{if(w.split(':')[0]==v){const u=unit(j,l.length),e=$$('.sk')[u];if(e&&+e.style.getPropertyValue('--k')<.42)setK(u,.42)}})}if(onv&&v&&String(v)[0]!=='i')onv(v);if(me!==run)return;if(S.gap&&v&&String(v)[0]!=='i'&&!nogap)turn(au.duration*1500/S.rate+2000,go,()=>{i--;go()});else wait=setTimeout(go,300)};
+  au.play().catch(()=>{if(me===run){stop();say('تعذر تشغيل الصوت، يُرجى التأكد من الاتصال والمحاولة مرة ثانية')}})};
+ if($('#play'))$('#play').textContent='إيقاف';wet(true);go()}
+
+// دور الطالب في الترديد بعد القارئ، وينتقل وحده إن لم يضغط
+function turn(ms,next,again){$('#turn')?.remove();$('#st1').insertAdjacentHTML('beforeend',`<div class="bar" id="turn"><b>الدور لك: ترديد الآية</b><span class="lvl"><i style="animation:fil ${ms}ms linear forwards"></i></span><button id="ag">إعادة الآية</button><button class="main" id="nx">التالي</button></div>`);
+ $('#nx').onclick=next;$('#ag').onclick=again;wait=setTimeout(next,ms)}
+
+// ---------- صفحة الطالبة
+function home(){const g=S.g,all=passes(g),cur=nowPass(g),h=all.filter(p=>p.k==='h');
+ const card=p=>`<button data-go="${p.id}">${`<b>${label(p)}</b>`}<br><small>${val(p)}${ST[stat(S.p[p.id])]?'<br><b>'+ST[stat(S.p[p.id])]+'</b>':''}</small></button>`;
+ const gs=h.map(p=>gr(S.p[p.id])),T=gs.reduce((a,b)=>a+b,0)/gs.length/5;
+ const s0=x=>stat(S.p[x.id]),tag=x=>ST[s0(x)]?`<span class="tag ${s0(x)}">${ST[s0(x)]}</span>`:'';
+ $('#app').innerHTML=`<section class="hero"><div class="band" style="padding-bottom:0"><div class="in">
+ <h1>${S.name?'أهلًا وسهلًا، '+esc(S.name):'مع القرآن نرتقي'}</h1>
+ <div class="row" role="group" aria-label="الصف">${[6,7,8,9].map(x=>`<button data-g="${x}" aria-pressed="${x===g}">${GN[x]}</button>`).join('')}</div>
+ <label for="name">الاسم<input id="name" value="${esc(S.name)}" maxlength="40" autocomplete="off"></label></div></div>${land(gs,T)}</section>
+ <section class="band mead" style="--gd:${(T?mix('#eef8ea','#dcf3d5',T):'#f7f3ea')}"><div class="in"><h2 class="nh">الدرس القادم: ${label(cur)}</h2>${stageCard(cur,P(cur.id),h.findIndex(q=>q.id===cur.id),`<button class="main" data-go="${cur.id}">${gs[h.findIndex(q=>q.id===cur.id)]===5?'مراجعة الدرس':gs[h.findIndex(q=>q.id===cur.id)]?'متابعة الدرس':'بدء الدرس'}</button>`)}<div class="wrp">${tasks(cur,P(cur.id))}${note(P(cur.id))}</div>
+ <div class="ins" lang="ar">كَزَرۡعٍ أَخۡرَجَ شَطۡـَٔهُۥ فَـَٔازَرَهُۥ فَٱسۡتَغۡلَظَ فَٱسۡتَوَىٰ عَلَىٰ سُوقِهِۦ<small>الفتح ٢٩</small></div>
+ <div class="path">${h.map((p,i)=>`<button data-go="${p.id}">${i<h.length-1?'<svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0C100 60 0 40 0 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>':''}${plant(i,gs[i],gs[i]===1||s0(p)==='redo')}<span class="tx"><b>${label(p)}</b><small>${val(p)}</small><small>أسبوع ${dm(p.from)}</small>${tag(p)}</span></button>`).join('')}</div></div></section>
+ <section class="band"><div class="in"><h2>سور التلاوة في التربية الإسلامية</h2><div class="list">${all.filter(p=>p.k==='t').map(card).join('')}</div></div></section>
+ <section class="band rose"><div class="in"><h2>إثرائي: سورة ${SURAH[GRADES[g].extra[0][0]].name}</h2><p>مقاطع للحفظ زيادةً على المنهج، لمن أتمّ مقطع الأسبوع وأحبّ أن يستزيد من الخير.</p><div class="list">${all.filter(p=>p.k==='e').map(card).join('')}</div></div></section>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>{S.g=+b.dataset.g;save();home()});
+ $$('[data-go]').forEach(b=>b.onclick=()=>go('p-'+b.dataset.go+'-1'));
+ bindTk(cur);$('#name').oninput=e=>{S.name=e.target.value.trim();save()}}
+
+const mushaf=(p,o={})=>{const bit=BIT[p.g],weak=new Set((S.p[p.id]?.test?.words)||[]);let h=p.a===1?`<span class="bas ay" data-v="0">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</span>`:'';
+ for(let v=p.a;v<=p.b;v++){const[w,f]=SURAH[p.s].ay[v];
+  h+=`<span class="ay" data-v="${v}">${w.map((x,i)=>{const id=v+':'+i,hid=o.hide&&(o.hide===2||i>0);
+   return`<span class="w${hid?' hid':''}${o.rule&&f[i]&bit?' rule':''}${!o.hide&&weak.has(id)?' weak':''}" data-w="${id}"${hid?' role="button" tabindex="0" aria-label="كلمة مخفية"':''}>${x}</span>`}).join(' ')} <span class="num">${N(v)}</span></span> `}
+ return`<div class="mus" lang="ar">${h}</div>`};
+
+let hide=1,rule=false,live=null,eng=null,engP=0;
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg>';
+// المتعرّف على الكلمات (Tilawa) يشتغل داخل الجهاز، والصوت ما يطلع منه
+const engine=()=>eng??(eng=(async()=>{
+ if(!window.Sammii)await new Promise((r,j)=>{addEventListener('load',r,{once:true});setTimeout(r,document.readyState==='complete'?0:15000)});
+ if(!window.Sammii)throw Error('no engine');
+ return Sammii.load('tilawa/',f=>{engP=f;const e=$('#pg');if(e){e.value=f;$('#pgt').textContent=N(Math.round(f*100))+'٪'}})})().catch(e=>{console.error(e);eng=null;throw e}));
+const words=p=>{const l=[];for(let v=p.a;v<=p.b;v++)SURAH[p.s].ay[v][0].forEach((_,i)=>l.push(v+':'+i));return l};
+const cnt=n=>n===1?'كلمة واحدة':n===2?'كلمتين':N(n)+(n<11?' كلمات':' كلمة');
+
+function pass(id,step){const p=passes(+id[0]).find(x=>x.id===id);if(!p)return go('home');S.g=p.g;const x=P(id);pack(p.s).catch(()=>0);
+ const tabs=p.k==='t'?'':`<div class="steps">${['استماع وتكرار','تسميع وإرسال'].map((t,i)=>`<button data-s="${i+1}" aria-pressed="${step===i+1}">${t}</button>`).join('')}</div>`;
+ const back=x.sent||x.mark?`<div class="note" style="margin:10px 0"><div class="row"><span>ما نتيجة تقييم الواجب؟</span><button data-mk="ok" aria-pressed="${x.mark==='ok'}">متقن</button><button data-mk="redo" aria-pressed="${x.mark==='redo'}">إعادة</button></div></div>`:'';
+ $('#app').innerHTML=`<section class="band"><div class="in"><div class="row"><button id="back">رجوع</button><h1 style="font-size:28px">${label(p)}</h1>${ST[stat(x)]?`<span class="tag ${stat(x)}">${ST[stat(x)]}</span>`:''}</div>${p.t?`<div>${p.t}</div>`:''}<div>قيمة المقطع: <b>${val(p)}</b></div>${tabs}${back}<div id="st1"></div>${p.k==='t'?'':`<div class="wrp" id="tk"></div>`}</div></section>`;drawTk(p,x);adv(p,x);
+ $$('[data-mk]').forEach(b=>b.onclick=()=>{if(x.mark===b.dataset.mk)delete x.mark;else x.mark=b.dataset.mk;save();pass(id,step)});
+ $('#back').onclick=()=>go('home');$$('[data-s]').forEach(b=>b.onclick=()=>go('p-'+id+'-'+b.dataset.s));
+ step===2&&p.k!=='t'?recite(p,x):listen(p,x)}
+
+const drawTk=(p,x)=>{const e=$('#tk');if(!e)return;const n=gr(x);e.innerHTML=`<h2>${SG[n]}، ${N(n*20)}٪</h2>${segs(n)}${tasks(p,x)}${note(x)}`;bindTk(p)};
+function listen(p,x){const vs=[];for(let v=p.a;v<=p.b;v++)vs.push(v);
+ const c=CUTS[p.s],intro=c['i'+p.a]?['i'+p.a]:p.a===1&&c[0]?[0]:[];let first=true;
+ const onv=v=>{if(x.heard)return;const s=new Set(x.hv||[]);s.add(+v);x.hv=[...s];if(vs.every(q=>s.has(q))){x.heard=today();delete x.hv;drawTk(p,x);adv(p,x)}save()};
+ const opt=(k,l)=>l.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('');
+ $('#st1').innerHTML=`${field(p,x)}${mushaf(p,{rule})}<div class="ctl"><div class="row"><button class="main" id="play">الاستماع إلى المقطع</button><small>أو بالضغط على أي آية لسماعها وحدها. القارئ: ${qari(p.s)}</small></div>
+  <div class="row"><span>الطريقة</span>${opt('gap',[[true,'مع الترديد'],[false,'استماع فقط']])}</div>
+  <div class="row"><span>عدد المرات</span>${opt('rep',[1,2,3].map(n=>[n,['مرة','مرتان','٣ مرات'][n-1]]))}</div>
+  <div class="row"><span>التكرار</span>${opt('mode',[['ay','آية آية'],['all','المقطع كامل']])}</div>
+  <div class="row"><span>السرعة</span>${opt('rate',[[.75,'أبطأ'],[1,'عادية']])}</div>
+  <div class="row"><span>حكم التجويد</span><button id="rule" aria-pressed="${rule}">إظهار ${GRADES[p.g].rule}</button></div></div>`;
+ $('#play').onclick=()=>{if($('#play').textContent==='إيقاف')return stop();
+  const n=S.rep,l=S.mode==='ay'?vs.flatMap(v=>Array(n).fill(v)):Array(n).fill(vs).flat();
+  play(p,[...(first?intro:[]),...l],()=>say(p.k==='t'?'بارك الله في هذا الاجتهاد':'بارك الله في هذا الاجتهاد. حان وقت التسميع من الحفظ'),false,onv);first=false};
+ $$('.ay').forEach(e=>e.onclick=()=>+e.dataset.v?play(p,Array(S.rep).fill(+e.dataset.v),null,false,onv):play(p,intro));
+ $$('[data-k]').forEach(b=>b.onclick=()=>{stop();const k=b.dataset.k,v=b.dataset.v;S[k]=k==='mode'?v:k==='gap'?v==='true':+v;save();$$(`[data-k="${k}"]`).forEach(c=>c.setAttribute('aria-pressed',c===b))});
+ $('#rule').onclick=()=>{rule=!rule;stop();listen(p,x)}}
+
+// ---------- التسميع: زر واحد يسجل ويتابع الكلمات
+async function recite(p,x){const id=p.id,b=await getRec(id);if(location.hash!=='#p-'+id+'-2')return;
+ if(b)return result(p,x,b);
+ $('#st1').innerHTML=`<div class="mic"><button class="big" id="go" aria-label="بدء التسميع">${MIC}</button><h2 style="margin:0">زر بدء التسميع</h2>
+  <p>التسميع من الحفظ، فتظهر كل كلمة حين تُنطق صحيحة، ويُسجَّل الصوت في الوقت نفسه.</p></div>
+  <div id="err"></div>${mushaf(p,{hide:2})}<small>يتعرف البرنامج على الصوت داخل الجهاز نفسه، ولا يُرسله إلى أي مكان. في المرة الأولى يُنزَّل ملف حجمه نحو ٥٥ ميجابايت، ويُفضَّل الاتصال بشبكة واي فاي.</small>
+  <div class="row" style="margin-top:12px"><label class="file">اختيار تسجيل جاهز<input id="fl" type="file" accept="audio/*" hidden></label></div>`;
+ if(S.eng)engine().catch(()=>0);$('#go').onclick=()=>start(p,x);$('#fl').onchange=e=>e.target.files[0]&&keep(p,x,e.target.files[0])}
+const keep=async(p,x,f)=>{await putRec(p.id,f);x.rec=true;delete x.sent;delete x.mark;save();if(location.hash==='#p-'+p.id+'-2')pass(p.id,2)};
+const inApp=()=>/iPhone|iPad|Android/.test(navigator.userAgent)&&window.claude;
+const noMic=e=>`<div class="note"><b>الميكروفون لا يعمل هنا</b><br>${'إذا كان الرابط مفتوحًا من داخل تيمز أو واتساب، فيلزم فتحه في Safari أو Chrome.<br>'}${e?.name==='NotFoundError'?'لم نجد ميكروفونًا في الجهاز.':'إذا طلب المتصفح استخدام الميكروفون، فالجواب «سماح». وإن سبق الرفض، فمن علامة الإعدادات بجانب الرابط في الأعلى يُسمح بالميكروفون، ثم تُحدَّث الصفحة.'}</div>`;
+
+async function start(p,x){stop();if(live)return;const L=live={id:p.id};
+ let ctx,s;try{ctx=new AudioContext();ctx.resume?.().catch(()=>0)}catch(e){}
+ try{s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
+ catch(e){ctx?.close();if(live===L)live=null;if($('#err'))$('#err').innerHTML=noMic(e);return}
+ Object.assign(L,{s,ctx});L.off=()=>{s.getTracks().forEach(t=>t.stop());ctx?.close().catch(()=>0);clearInterval(L.tick)};
+ if(live!==L)return L.off();
+ const box=$('.mic');box.innerHTML='<h2 style="margin:0">نُجهّز البرنامج</h2><progress id="pg" max="1" value="'+engP+'"></progress><span id="pgt"></span><p>قد يستغرق ذلك بعض الوقت في المرة الأولى فقط.</p>';
+ let T=null;try{T=await engine();S.eng=1;save()}catch(e){}
+ if(live!==L)return L.off();
+ const all=words(p),at=k=>$(`.w[data-w="${k}"]`),low=new Set,bad=new Set,due={},helped=new Set,shown=new Set;let last=-1,runStart=null,ended=false;
+ const ix=w=>w.surah===p.s?all.indexOf(w.ayah+':'+(w.word-1)):-1;
+ const grow=()=>{const a=Array(FU).fill(0),b=Array(FU).fill(0);all.forEach((_,i)=>{const u=unit(i,all.length);b[u]++;if(shown.has(i)&&!helped.has(i))a[u]++});a.forEach((q,u)=>setK(u,q/b[u]))};
+ const show=i=>{const k=all[i],e=at(k);if(!e||shown.has(i))return;shown.add(i);e.classList.remove('hid','miss');if(T)e.onclick=null;grow()};
+ const hideW=(i,m)=>{if(i<0||helped.has(i))return;shown.delete(i);const e=at(all[i]);if(e){e.classList.add('hid');e.classList.toggle('miss',!!m)}grow()};
+ const ok=t=>t&&t.length&&t.matched/t.length>=.6;
+ const ev=e=>{
+  if(e.type==='position'){(e.withdrawn||[]).forEach(w=>hideW(ix(w)));
+   const o=e.observed[0];if(e.state!=='locked'||!o)return;const i=ix(o.word),a=ix(o.span.start);if(i<0)return;
+   if(a!==runStart){runStart=a;for(let j=Math.max(a,0);j<i;j++)low.delete(j)}
+   const pv=e.previousWordSupport,pi=pv?ix(pv.word):-1;
+   if(pi>=0){if(ok(pv.support)){low.delete(pi);if(!bad.has(pi))show(pi)}else low.add(pi)}
+   if(a>=0)for(let j=a;j<i-1;j++)if(!low.has(j)&&!bad.has(j))show(j);
+   if(ok(o.support)&&!bad.has(i))show(i);
+   last=i;at(all[i])?.scrollIntoView({block:'center',behavior:'smooth'});
+   if(i===all.length-1&&ok(o.support)&&!L.fin)L.fin=setTimeout(()=>finish(),1800);
+  }else if(e.type==='checker'&&['wrong_word','omitted_word','skipped_passage'].includes(e.errorClass)){
+   const i=ix(e.location);if(i<0)return;
+   if(e.state==='confirmed'||e.due){due[e.id]=i;bad.add(i);hideW(i,true)}
+   else if(e.id in due&&e.state==='resolved'){delete due[e.id];if(!Object.values(due).includes(i)){bad.delete(i);low.delete(i);at(all[i])?.classList.remove('miss')}}
+  }};
+ const mt=['audio/mp4','audio/webm'].find(t=>window.MediaRecorder?.isTypeSupported(t));const ch=[];
+ const mr=new MediaRecorder(s,mt?{mimeType:mt}:{});mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ let ses=null,mic=null;
+ if(T)try{ses=T.startMemorization({surah:p.s,fromAyah:p.a,toAyah:p.b},{confirm:{after:'next-word'}});ses.subscribe(ev);
+  mic=await T.listen(ses,{prepared:{context:ctx,stream:Promise.resolve(s),release(){}},onLevel:d=>{const e=$('.lvl i');if(e)e.style.width=Math.max(0,Math.min(100,(d+60)*2))+'%'}})}catch(e){console.error(e);ses=null}
+ if(live!==L)return L.off();
+ if(!ses)$$('.w.hid').forEach(e=>e.onclick=()=>{const i=all.indexOf(e.dataset.w);helped.add(i);show(i);e.classList.add('hlp')});
+ if($('#tk'))$('#tk').hidden=true;mr.start(1000);const t0=Date.now();
+ box.innerHTML=`<h2 style="margin:0">البرنامج يستمع الآن، على بركة الله</h2>${ses?'':'<p class="note">تعذرت متابعة الكلمات في هذا الجهاز، لكن الصوت يُسجَّل الآن. والضغط على مكان الكلمة المنسية يُظهرها.</p>'}`;
+ $('#st1').insertAdjacentHTML('beforeend',`<div class="bar">${ses?field(p,{}):''}<span class="dot"></span><b id="tm"></b><span class="lvl"><i></i></span><button id="hp">مساعدة</button><button class="rec" id="end">إنهاء</button></div>`);
+ wet(true);const tick=()=>{const n=Math.floor((Date.now()-t0)/1000);if($('#tm'))$('#tm').textContent=N(Math.floor(n/60)+':'+String(n%60).padStart(2,'0'));if(n>=600)finish()};tick();L.tick=setInterval(tick,500);
+ // المساعدة تكشف أول كلمة ناقصة بعد آخر كلمة وصلتها
+ $('#hp').onclick=()=>{let i=all.findIndex((_,j)=>j>last&&!shown.has(j));const m=all.findIndex((_,j)=>bad.has(j)&&!shown.has(j));if(m>=0)i=m;if(i<0)i=all.findIndex((_,j)=>!shown.has(j));if(i<0)return;
+  helped.add(i);bad.delete(i);show(i);const e=at(all[i]);e.classList.add('hlp');e.scrollIntoView({block:'center',behavior:'smooth'});if(i>last)last=i};
+ async function finish(){if(ended||live!==L)return;ended=true;clearTimeout(L.fin);clearInterval(L.tick);if($('#end'))$('#end').disabled=true;
+  const rec=new Promise(r=>{mr.onstop=()=>r(new Blob(ch,{type:(mr.mimeType||mt||'audio/mp4').split(';')[0]}))});mr.stop();const f=await rec;
+  try{if(mic)await mic.stop()}catch(e){console.error(e)}
+  L.off();if(live!==L)return;live=null;
+  x.test=T&&ses?{d:today(),n:all.length,ok:[...shown].filter(i=>!helped.has(i)).length,help:helped.size,words:all.filter((_,i)=>!shown.has(i)||helped.has(i))}:{d:today(),n:0,help:helped.size,words:[...helped].map(i=>all[i])};
+  await keep(p,x,f)}
+ L.finish=finish;$('#end').onclick=finish}
+function leave(){if(!live)return;const L=live;live=null;clearTimeout(L.fin);L.off?.()}
+
+function result(p,x,b){const t=x.test,id=p.id,miss=t?t.words.length-(t.help||0):0;
+ const name=()=>[S.name,GN[p.g],label(p).replace('–','-')].join(' - ')+'.'+ext(b);
+ const av=t?[...new Set(t.words.map(w=>+w.split(':')[0]))].sort((a,b)=>a-b):[];
+ $('#st1').innerHTML=`${t&&t.n?(full(x)?show5(gr(x)).replace('"bigp"','"bigp done"'):field(p,x)):''}<div class="as"><h2>${!t||!t.n?'التسجيل جاهز':t.words.length?'الكلمات الصحيحة: '+cnt(t.ok)+' من أصل '+N(t.n):'ما شاء الله، تسميع تام'}</h2>${full(x)?'<p>كل الكلمات صحيحة من الحفظ. وبتسليم الواجب يواصل الزرع نموه.</p>':''}
+ ${t&&t.n&&t.words.length?`<p>${[miss>0?cnt(miss)+' تحتاج إلى مراجعة':'',t.help?'المساعدة في '+cnt(t.help):''].filter(Boolean).join('، ')}. تلزم مراجعة ${av.length>1?'الآيات':'الآية'} ${av.map(N).join('، ')}، والكلمات مظللة في الأسفل. وبالمراجعة يثبت الحفظ.</p>`:''}
+ <audio controls id="mine"></audio><div class="row" style="margin-top:10px"><button id="re">إعادة التسميع</button><button id="qari">الاستماع إلى القارئ</button></div></div>
+ <div class="as" style="margin-top:14px"><h2>تسليم الواجب في تيمز</h2>${S.name?'':'<label for="nm" style="display:grid;gap:4px;margin-bottom:12px">يُكتب الاسم أولًا<input id="nm" maxlength="40" autocomplete="off"></label>'}
+ <ol class="ol"><li><button class="main" id="send">${canShare(b)?'إرسال التسجيل إلى تيمز':'حفظ ملف التسجيل'}</button></li><li>في تيمز: فتح الواجب، ثم إرفاق التسجيل، ثم الضغط على تسليم.</li><li><button id="turned" aria-pressed="${!!x.sent}">تم تسليم الواجب</button></li></ol></div>${mushaf(p)}`;
+ $('#mine').src=URL.createObjectURL(b);$('#mine').onplay=stop;
+ $('#qari').onclick=()=>{$('#mine').pause();const l=[];for(let v=p.a;v<=p.b;v++)l.push(v);play(p,l,null,true)};
+ $('#re').onclick=async()=>{stop();await putRec(id,null);x.rec=false;delete x.sent;delete x.mark;save();pass(id,2)};
+ if($('#nm'))$('#nm').oninput=e=>{S.name=e.target.value.trim();save()};
+ $('#send').onclick=()=>{if(!S.name){$('#nm')?.focus();return say('يُكتب الاسم أولًا')}saveFile(b,name())};
+ $('#turned').onclick=()=>{if(x.sent)delete x.sent;else{x.sent=today();delete x.mark}save();pass(id,2)}}
+const canShare=b=>{try{return !window.claude?.use&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare({files:[new File([b],'a.'+ext(b),{type:b.type})]})}catch(e){return false}};
+const ext=b=>{const t=b.type;return/mp4|m4a|aac/.test(t)?'m4a':/webm/.test(t)?'webm':/mpeg|mp3/.test(t)?'mp3':(b.name||'').split('.').pop()||'m4a'};
+const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function saveFile(b,name){const f=new File([b],name,{type:b.type});
+ if(!window.claude?.use){ // خارج Claude: مشاركة مباشرة لتيمز أو تنزيل
+  if(navigator.canShare?.({files:[f]})&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){try{await navigator.share({files:[f]})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();return say('حُفظ الملف، ويُرفق في واجب تيمز')}
+ const d=await dl;if(!d)return say('حفظ الملف غير متاح هنا، ويمكن حفظه من المتصفح');
+ try{await d.save({filename:name,data:b});say('حُفظ الملف، ويُرفق في واجب تيمز')}catch(e){if(e.code!=='declined')say('لم يُحفظ الملف. يمكن المحاولة مرة ثانية من متصفح الكمبيوتر')}}
+
+// ---------- صفحة المعلمة
+const FB=[['متقن','ما شاء الله، تسميع متقن. زادكم الله من فضله.'],['إعادة للحفظ','بداية طيبة، ومن جدّ وجد. المطلوب مراجعة الكلمات المتعثرة، والاستماع إلى المقطع ثلاث مرات، ثم إعادة التسجيل.'],['إعادة للتجويد','الحفظ جيد. المطلوب الانتباه لتطبيق أحكام #، والاستماع إلى القارئ ومحاكاته، ثم إعادة التسجيل.'],['تعزيز الثقة','الحفظ صحيح ويستحق الثقة. والتسميع القادم بصوت أوضح وبتأنٍّ بإذن الله.']];
+let tp=null;
+function teacher(){stop();const g=S.g,h=passes(g).filter(p=>p.k!=='t'),p=h.find(x=>x.id===tp)||nowPass(g);tp=p.id;
+ const ti=(p.k==='e'?'إثرائي: ':'')+'تسميع سورة '+label(p),tx=`${ti}\n${p.t?'الدرس: '+p.t+'\n':''}قيمة المقطع: ${val(p)}\n\n1. فتح برنامج سمّعي، واختيار الصف ${GN[g]} ثم المقطع.\n2. الاستماع والتكرار مع القارئ.\n3. الضغط على زر الميكروفون والتسميع من الحفظ، فتظهر الكلمات حين تُنطق صحيحة.\n4. حفظ التسجيل، وإرفاقه في هذا الواجب، ثم الضغط على تسليم.`;
+ const fb=FB.map(([t,x])=>[t,x.replace('#',GRADES[g].rule)]);
+ $('#app').innerHTML=`<section class="band"><div class="in"><h1 style="font-size:28px">واجب التسميع جاهز لتيمز</h1>
+ <div class="row" style="margin:12px 0"><div class="row" role="group">${[6,7,8,9].map(y=>`<button data-g="${y}" aria-pressed="${y===g}">${GN[y]}</button>`).join('')}</div>
+ <select id="tp" aria-label="المقطع">${h.map(y=>`<option value="${y.id}"${y.id===tp?' selected':''}>${label(y)}${y.k==='e'?' (إثرائي)':' · أسبوع '+dm(y.from)}</option>`).join('')}</select></div>
+ <div class="as"><h3>${ti}</h3><p style="white-space:pre-line">${tx.split('\n').slice(1).join('\n').trim()}</p>
+ <div class="row"><button class="main" data-c="tx">نسخ نص الواجب</button><button data-c="ti">نسخ العنوان</button></div></div></div></section>
+ <section class="band rose"><div class="in"><h2>متابعة التسليم</h2><p>يُنشأ واجب في فريق الصف في تيمز ويُلصق فيه النص. وعند التسليم يظهر ملف الصوت في الواجب، ويحمل اسم الملف الاسمَ والصف والمقطع.</p></div></section>
+ <section class="band"><div class="in"><h2>ردود جاهزة</h2><div class="list">${fb.map(([t,x],i)=>`<button data-c="${i}"><b>${t}</b><br><small>${x}</small></button>`).join('')}</div><p style="margin-top:12px"><small>الضغط على الرد ينسخه، ثم يُلصق في ملاحظات الواجب.</small></p></div></section>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>{S.g=+b.dataset.g;tp=null;save();teacher()});$('#tp').onchange=e=>{tp=e.target.value;teacher()};
+ $$('[data-c]').forEach(b=>b.onclick=async()=>{const k=b.dataset.c;try{await navigator.clipboard.writeText(k==='tx'?tx:k==='ti'?ti:fb[k][1]);say('تم النسخ')}catch(e){say('تعذر النسخ، ويمكن تحديد النص ونسخه يدويًا')}});
+}
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function route(){leave();stop();const h=location.hash.slice(1),m=h.match(/^p-(\d-[hte]-\d+)-([12])$/);
+ $('#nav-t').setAttribute('aria-pressed',h==='teacher');$('#nav-s').setAttribute('aria-pressed',h!=='teacher');
+ if(m)pass(m[1],+m[2]);else if(h==='teacher')teacher();else home();save();scrollTo(0,0)}
+$('#nav-s').onclick=()=>go('home');$('#nav-t').onclick=()=>go('teacher');addEventListener('hashchange',route);route();
+}
+</script></body></html>
